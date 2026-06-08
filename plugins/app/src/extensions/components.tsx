@@ -26,7 +26,7 @@ import {
   ErrorPanel,
   Progress as ProgressComponent,
 } from '@backstage/core-components';
-import { PluginHeader } from '@backstage/ui';
+import { PluginHeader, BreadcrumbRegistration } from '@backstage/ui';
 import Button from '@material-ui/core/Button';
 import { useMemo } from 'react';
 import { useResolvedPath } from 'react-router-dom';
@@ -98,11 +98,9 @@ export const PageLayout = SwappableComponentBlueprint.make({
           [tabs, parentPath],
         );
 
-        if (noHeader) {
-          return <>{children}</>;
-        }
-
-        return (
+        const content = noHeader ? (
+          <>{children}</>
+        ) : (
           <>
             <PluginHeader
               title={title}
@@ -113,6 +111,14 @@ export const PageLayout = SwappableComponentBlueprint.make({
             />
             {children}
           </>
+        );
+
+        return (
+          <BreadcrumbRegistration
+            entry={{ label: title ?? 'Unknown', href: titleLink }}
+          >
+            {content}
+          </BreadcrumbRegistration>
         );
       },
     }),
