@@ -22,9 +22,9 @@ import { type NavigateOptions } from 'react-router-dom';
 import { Children, useMemo, useRef } from 'react';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { Box } from '../Box';
-import { Link } from '../Link';
 import { RiShapesLine } from '@remixicon/react';
-import { Text } from '../Text';
+import { Breadcrumb, Breadcrumbs } from '../Breadcrumbs';
+import { useBreadcrumbs } from '../../hooks/useBreadcrumbs';
 
 declare module 'react-aria-components' {
   interface RouterConfig {
@@ -122,6 +122,8 @@ export const PluginHeader = (props: PluginHeaderProps) => {
   }, []);
 
   const titleText = title || 'Your plugin';
+  const registeredBreadcrumbs = useBreadcrumbs();
+  const hasBreadcrumbs = registeredBreadcrumbs.length > 0;
 
   return (
     <div ref={rootRef} className={classes.root}>
@@ -131,15 +133,17 @@ export const PluginHeader = (props: PluginHeaderProps) => {
             {icon || <RiShapesLine />}
           </Box>
           <h1 className={classes.toolbarName}>
-            {titleLink ? (
-              <Link href={titleLink} standalone variant="body-medium">
-                {titleText}
-              </Link>
-            ) : (
-              <Text as="span" variant="body-medium">
-                {titleText}
-              </Text>
-            )}
+            <Breadcrumbs variant="body-medium">
+              {hasBreadcrumbs ? (
+                registeredBreadcrumbs.map(entry => (
+                  <Breadcrumb key={entry.label} href={entry.href}>
+                    {entry.label}
+                  </Breadcrumb>
+                ))
+              ) : (
+                <Breadcrumb href={titleLink}>{titleText}</Breadcrumb>
+              )}
+            </Breadcrumbs>
           </h1>
         </div>
         <div className={classes.toolbarControls}>{actionChildren}</div>
