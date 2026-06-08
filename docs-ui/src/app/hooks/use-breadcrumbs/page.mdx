@@ -7,6 +7,7 @@ import {
   useBreadcrumbsConsumerSnippet,
   nestedExampleSnippet,
   subPageRoutesSnippet,
+  stateBasedSnippet,
 } from './snippets';
 
 <PageTitle
@@ -48,6 +49,12 @@ Nesting `BreadcrumbRegistration` components builds the trail in depth order — 
 Plugin root pages and sub-page tabs are registered automatically by the framework. For routes **inside** a sub-page component, wrap each route's element with `BreadcrumbRegistration`. This is the only manual step plugin maintainers need.
 
 <Snippet code={subPageRoutesSnippet} />
+
+## State-driven views (no routes)
+
+`BreadcrumbRegistration` isn't limited to routes — it works with any state-driven view like tabs, selection panels, or list/detail layouts. The breadcrumb updates reactively when the `label` prop changes.
+
+<Snippet code={stateBasedSnippet} />
 
 ## BreadcrumbEntry
 

@@ -18,7 +18,6 @@ import { type PropsWithChildren } from 'react';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { BUIProvider } from '../../provider';
-import { BreadcrumbRegistration } from '../../hooks/useBreadcrumbs';
 import { PluginHeader } from './PluginHeader';
 
 const originalWarn = console.warn.bind(console);
@@ -51,7 +50,7 @@ function Wrapper({ children }: PropsWithChildren) {
 }
 
 describe('PluginHeader', () => {
-  it('should render the title as a breadcrumb when no breadcrumbs are registered', () => {
+  it('should render the title as a breadcrumb when no breadcrumbs are provided', () => {
     render(<PluginHeader title="My Plugin" />, { wrapper: Wrapper });
 
     expect(screen.getByText('My Plugin')).toBeInTheDocument();
@@ -64,17 +63,15 @@ describe('PluginHeader', () => {
     expect(screen.getByText('Your plugin')).toBeInTheDocument();
   });
 
-  it('should render registered breadcrumbs instead of the title', () => {
-    render(
-      <BreadcrumbRegistration entry={{ label: 'Home', href: '/home' }}>
-        <BreadcrumbRegistration
-          entry={{ label: 'Settings', href: '/settings' }}
-        >
-          <PluginHeader title="My Plugin" />
-        </BreadcrumbRegistration>
-      </BreadcrumbRegistration>,
-      { wrapper: Wrapper },
-    );
+  it('should render breadcrumbs instead of the title when provided', () => {
+    const breadcrumbs = [
+      { label: 'Home', href: '/home' },
+      { label: 'Settings', href: '/settings' },
+    ];
+
+    render(<PluginHeader title="My Plugin" breadcrumbs={breadcrumbs} />, {
+      wrapper: Wrapper,
+    });
 
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
@@ -83,23 +80,13 @@ describe('PluginHeader', () => {
     expect(screen.queryByText('My Plugin')).not.toBeInTheDocument();
   });
 
-  it('should render breadcrumbs from sibling registrations', () => {
-    render(
-      <BreadcrumbRegistration entry={{ label: 'Catalog', href: '/catalog' }}>
-        <PluginHeader title="My Plugin" />
-        <BreadcrumbRegistration
-          entry={{ label: 'Entity', href: '/catalog/entity' }}
-        >
-          <div />
-        </BreadcrumbRegistration>
-      </BreadcrumbRegistration>,
-      { wrapper: Wrapper },
-    );
+  it('should fall back to title when breadcrumbs array is empty', () => {
+    render(<PluginHeader title="My Plugin" breadcrumbs={[]} />, {
+      wrapper: Wrapper,
+    });
 
-    const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(2);
-    expect(items[0]).toHaveTextContent('Catalog');
-    expect(items[1]).toHaveTextContent('Entity');
+    expect(screen.getByText('My Plugin')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
   });
 
   it('should render tabs when provided', () => {

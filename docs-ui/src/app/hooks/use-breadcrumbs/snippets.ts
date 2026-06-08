@@ -102,3 +102,51 @@ function TasksSubPage() {
     </Routes>
   );
 }`;
+
+export const stateBasedSnippet = `import { useState } from 'react';
+import { BreadcrumbRegistration } from '@backstage/ui';
+
+// BreadcrumbRegistration also works with state-driven views
+// that don't use routes — tabs, selection panels, etc.
+// The breadcrumb updates reactively when the label changes.
+
+function ActionsPage() {
+  const [selectedActionId, setSelectedActionId] = useState<string>();
+
+  const content = (
+    <>
+      <ActionList onSelect={setSelectedActionId} />
+      {selectedActionId && <ActionDetail id={selectedActionId} />}
+    </>
+  );
+
+  // Only register a breadcrumb when an action is selected.
+  // On /create/actions             → Create > Actions
+  // On /create/actions (selected)  → Create > Actions > debug:log
+  if (selectedActionId) {
+    return (
+      <BreadcrumbRegistration entry={{ label: selectedActionId, href: '#' }}>
+        {content}
+      </BreadcrumbRegistration>
+    );
+  }
+
+  return content;
+}
+
+// For tab-based views, register the active tab label.
+// Switching tabs updates the breadcrumb automatically.
+// On /create/templating-extensions → Create > Templating Extensions > Filters
+function TemplatingExtensionsContent() {
+  const [tab, setTab] = useState('filter');
+  const tabLabels = { filter: 'Filters', function: 'Functions', value: 'Values' };
+
+  return (
+    <BreadcrumbRegistration entry={{ label: tabLabels[tab], href: '#' }}>
+      <Tabs value={tab} onChange={setTab}>
+        {/* ... */}
+      </Tabs>
+      {/* tab content */}
+    </BreadcrumbRegistration>
+  );
+}`;

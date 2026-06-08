@@ -85,6 +85,10 @@ export const PageBlueprint = createExtensionBlueprint({
        * Hide the default plugin page header, making the page fill up all available space.
        */
       noHeader?: boolean;
+      /**
+       * Disable breadcrumb registration for this page.
+       */
+      noBreadcrumbs?: boolean;
     },
     { config, node, inputs },
   ) {
@@ -92,6 +96,7 @@ export const PageBlueprint = createExtensionBlueprint({
     const icon = params.icon;
     const pluginId = node.spec.plugin.pluginId;
     const noHeader = params.noHeader ?? false;
+    const noBreadcrumbs = params.noBreadcrumbs ?? false;
     const resolvedTitle =
       title ?? node.spec.plugin.title ?? node.spec.plugin.pluginId;
     const resolvedIcon = icon ?? node.spec.plugin.icon;
@@ -112,6 +117,7 @@ export const PageBlueprint = createExtensionBlueprint({
             title={resolvedTitle}
             icon={resolvedIcon}
             noHeader={noHeader}
+            noBreadcrumbs={noBreadcrumbs}
             titleLink={titleLink}
             headerActions={headerActions}
           >
@@ -148,6 +154,7 @@ export const PageBlueprint = createExtensionBlueprint({
           <PageLayout
             title={resolvedTitle}
             icon={resolvedIcon}
+            noBreadcrumbs={noBreadcrumbs}
             tabs={tabs}
             titleLink={titleLink}
             headerActions={headerActions}
@@ -190,6 +197,7 @@ export const PageBlueprint = createExtensionBlueprint({
           <PageLayout
             title={resolvedTitle}
             icon={resolvedIcon}
+            noBreadcrumbs={noBreadcrumbs}
             titleLink={titleLink}
             headerActions={headerActions}
           />

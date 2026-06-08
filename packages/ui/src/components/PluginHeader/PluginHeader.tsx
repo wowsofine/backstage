@@ -24,7 +24,6 @@ import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect
 import { Box } from '../Box';
 import { RiShapesLine } from '@remixicon/react';
 import { Breadcrumb, Breadcrumbs } from '../Breadcrumbs';
-import { useBreadcrumbs } from '../../hooks/useBreadcrumbs';
 
 declare module 'react-aria-components' {
   interface RouterConfig {
@@ -47,6 +46,7 @@ export const PluginHeader = (props: PluginHeaderProps) => {
     icon,
     title,
     titleLink,
+    breadcrumbs,
     customActions,
     onTabSelectionChange,
   } = ownProps;
@@ -122,8 +122,7 @@ export const PluginHeader = (props: PluginHeaderProps) => {
   }, []);
 
   const titleText = title || 'Your plugin';
-  const registeredBreadcrumbs = useBreadcrumbs();
-  const hasBreadcrumbs = registeredBreadcrumbs.length > 0;
+  const hasBreadcrumbs = breadcrumbs && breadcrumbs.length > 0;
 
   return (
     <div ref={rootRef} className={classes.root}>
@@ -135,7 +134,7 @@ export const PluginHeader = (props: PluginHeaderProps) => {
           <h1 className={classes.toolbarName}>
             <Breadcrumbs variant="body-medium">
               {hasBreadcrumbs ? (
-                registeredBreadcrumbs.map(entry => (
+                breadcrumbs.map(entry => (
                   <Breadcrumb key={entry.label} href={entry.href}>
                     {entry.label}
                   </Breadcrumb>
